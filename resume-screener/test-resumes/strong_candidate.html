@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Resume — Alex Chen</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; font-size: 13px; color: #1a1a1a; max-width: 780px; margin: 0 auto; padding: 32px 40px; line-height: 1.5; }
+  h1 { font-size: 26px; font-weight: 700; letter-spacing: -.5px; }
+  .contact { color: #444; font-size: 12px; margin-top: 4px; }
+  hr { border: none; border-top: 2px solid #1a1a1a; margin: 12px 0 14px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #555; margin-bottom: 10px; font-weight: 700; }
+  .section { margin-bottom: 22px; }
+  .job { margin-bottom: 14px; }
+  .job-title { font-weight: 700; font-size: 13.5px; }
+  .job-meta { color: #555; font-size: 12px; display: flex; justify-content: space-between; margin-bottom: 5px; }
+  ul { padding-left: 18px; }
+  ul li { margin-bottom: 3px; }
+  .skills-grid { display: grid; grid-template-columns: 120px 1fr; gap: 5px 16px; }
+  .skills-grid .cat { font-weight: 700; color: #444; }
+  @media print { body { padding: 20px 28px; } }
+</style>
+</head>
+<body>
+
+<h1>Alex Chen</h1>
+<div class="contact">alex.chen@email.com &nbsp;·&nbsp; linkedin.com/in/alexchen &nbsp;·&nbsp; github.com/alexchen &nbsp;·&nbsp; San Francisco, CA</div>
+<hr />
+
+<div class="section">
+  <h2>Summary</h2>
+  <p>Senior Backend Engineer with 9 years of experience designing and operating distributed, event-driven systems on AWS. Deep expertise in serverless architectures, Lambda, Step Functions, and DynamoDB. Led platform teams at two high-growth startups; shipped systems serving 50 M+ requests/day.</p>
+</div>
+
+<div class="section">
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="job-title">Staff Backend Engineer</div>
+    <div class="job-meta"><span>DataStream Inc. — San Francisco, CA</span><span>Jan 2021 – Present</span></div>
+    <ul>
+      <li>Architected a serverless event-processing pipeline on AWS Step Functions + Lambda handling 2 M events/day with p99 latency &lt; 200 ms.</li>
+      <li>Migrated a legacy monolith to 18 microservices; reduced infra costs by 40% and deploy frequency from weekly to 20× per day.</li>
+      <li>Designed the company's core DynamoDB schema; zero downtime through 3× traffic growth.</li>
+      <li>Mentored a team of 6 engineers; ran weekly design reviews and on-call rotations.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-title">Senior Software Engineer — Platform</div>
+    <div class="job-meta"><span>Cloudify Labs — Remote</span><span>Mar 2018 – Dec 2020</span></div>
+    <ul>
+      <li>Built an async job orchestration system using AWS Step Functions (Standard + Express) and SQS; replaced a fragile cron-based system.</li>
+      <li>Owned the data ingestion service (Python/FastAPI) processing 500 GB/day from 300+ customer connectors.</li>
+      <li>Introduced Terraform-based IaC; cut environment provisioning from 2 days to 15 minutes.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-title">Backend Engineer</div>
+    <div class="job-meta"><span>Nexus Systems — New York, NY</span><span>Jun 2015 – Feb 2018</span></div>
+    <ul>
+      <li>Developed core REST APIs in Python (Django, then FastAPI) serving mobile clients with 5 M active users.</li>
+      <li>Built an internal metrics pipeline on AWS Kinesis → Lambda → Redshift.</li>
+      <li>Reduced API p95 latency by 60% via caching strategy (ElastiCache + query optimisation).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <span class="cat">Languages</span><span>Python, Go, TypeScript, SQL</span>
+    <span class="cat">AWS</span><span>Lambda, Step Functions, DynamoDB, S3, SQS, SNS, Kinesis, API Gateway, CloudFormation, Textract</span>
+    <span class="cat">Infrastructure</span><span>Terraform, CDK, Docker, Kubernetes (EKS)</span>
+    <span class="cat">Databases</span><span>DynamoDB, PostgreSQL, Redis, Redshift</span>
+    <span class="cat">Practices</span><span>Distributed systems, event-driven architecture, TDD, CI/CD, on-call, tech writing</span>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Education</h2>
+  <div class="job-meta"><span><strong>B.Sc. Computer Science</strong> — UC Berkeley</span><span>2011 – 2015</span></div>
+</div>
+
+<div class="section">
+  <h2>Certifications</h2>
+  <p>AWS Certified Solutions Architect – Professional &nbsp;·&nbsp; AWS Certified Developer – Associate</p>
+</div>
+
+</body>
+</html>
