@@ -1,6 +1,0 @@
-# FastAPI backend for the Step Functions résumé-screening demo.
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-python-multipart==0.0.20      # required by FastAPI to parse file uploads
-pydantic-settings==2.7.1      # 12-factor config via environment / .env
-boto3==1.35.90                # AWS SDK — S3 + Step Functions (optional at runtime)

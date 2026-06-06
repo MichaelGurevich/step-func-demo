@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Northwind Robotics — Careers</title>
-<meta name="description" content="Apply to Northwind Robotics. Demo front-end for an AWS Step Functions resume-screening pipeline that returns an instant yes/no." />
+<meta name="description" content="Apply to Northwind Robotics. AI-powered resume screening via AWS Step Functions." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -43,13 +43,6 @@
   .brand h1 { font-size:15.5px; font-weight:700; margin:0; letter-spacing:-.01em; }
   .brand p { font-size:12px; color:var(--fg-muted); margin:0; }
   .spacer { flex:1 1 auto; }
-  .mode-toggle { display:inline-flex; padding:3px; gap:3px; background:var(--surface-1); border:1px solid var(--border); border-radius:999px; }
-  .mode-toggle button { font:inherit; font-size:12.5px; font-weight:500; color:var(--fg-muted); background:transparent; border:0;
-    padding:6px 13px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:color .2s, background .2s; }
-  .mode-toggle button[aria-pressed="true"] { color:var(--fg); background:var(--surface-3); }
-  .mode-toggle .dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
-  .mode-toggle [data-mode="demo"][aria-pressed="true"] .dot { background:var(--warn); }
-  .mode-toggle [data-mode="live"][aria-pressed="true"] .dot { background:var(--run); box-shadow:0 0 8px var(--run); }
   .icon-btn { width:36px; height:36px; flex:none; cursor:pointer; display:grid; place-items:center; color:var(--fg-dim);
     background:var(--surface-1); border:1px solid var(--border); border-radius:9px; transition:color .2s, border-color .2s, background .2s; }
   .icon-btn:hover { color:var(--fg); border-color:var(--border-2); background:var(--surface-2); }
@@ -73,17 +66,8 @@
   .card-h h3 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-muted); margin:0 0 2px; font-weight:600; }
   .card-h p { font-size:13px; color:var(--fg-faint); margin:0; }
   .card-b { padding:18px 20px 20px; }
-  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
-  @media (max-width:640px){ .row2 { grid-template-columns:1fr; } }
-  .field { margin-top:14px; } .field:first-child { margin-top:0; }
-  .field label { display:block; font-size:12px; color:var(--fg-muted); margin:0 0 5px; font-weight:500; }
-  .req { color:var(--warn); }
-  .field input, .field select { width:100%; font:inherit; font-size:14px; color:var(--fg); background:var(--bg);
-    border:1px solid var(--border); border-radius:9px; padding:10px 12px; transition:border-color .2s, box-shadow .2s; }
-  .field input::placeholder { color:var(--fg-faint); }
-  .field input:focus, .field select:focus { outline:none; border-color:var(--active); box-shadow:var(--ring); }
 
-  .drop { margin-top:14px; border:1.5px dashed var(--border-2); border-radius:var(--radius-sm); padding:24px 18px; text-align:center;
+  .drop { border:1.5px dashed var(--border-2); border-radius:var(--radius-sm); padding:24px 18px; text-align:center;
     cursor:pointer; background:rgba(56,189,248,.02); transition:border-color .2s, background .2s, transform .2s; }
   .drop:hover { border-color:var(--active); background:rgba(56,189,248,.06); }
   .drop.drag { border-color:var(--active); background:rgba(56,189,248,.1); transform:scale(1.01); }
@@ -119,7 +103,6 @@
   .verdict-yn { font-size:34px; font-weight:800; letter-spacing:-.02em; line-height:1; }
   .verdict[data-d="accept"] .verdict-yn { color:var(--run); } .verdict[data-d="reject"] .verdict-yn { color:var(--danger); }
   .verdict-sub { font-size:13.5px; color:var(--fg-muted); margin-top:4px; }
-  .verdict-sub b { color:var(--fg-dim); }
   .verdict-score { margin-left:auto; text-align:right; }
   .verdict-score .n { font-size:40px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.03em; line-height:1; }
   .verdict-score .l { font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--fg-faint); margin-top:3px; }
@@ -145,6 +128,12 @@
   .modal-b { padding:18px 20px; }
   .modal-b .hint { font-size:12.5px; color:var(--fg-muted); margin:0 0 14px; }
   .modal-b code { font-family:var(--mono); font-size:12px; background:var(--bg); padding:1px 6px; border-radius:5px; border:1px solid var(--border); }
+  .field { margin-top:14px; } .field:first-child { margin-top:0; }
+  .field label { display:block; font-size:12px; color:var(--fg-muted); margin:0 0 5px; font-weight:500; }
+  .field input { width:100%; font:inherit; font-size:14px; color:var(--fg); background:var(--bg);
+    border:1px solid var(--border); border-radius:9px; padding:10px 12px; transition:border-color .2s, box-shadow .2s; }
+  .field input::placeholder { color:var(--fg-faint); }
+  .field input:focus { outline:none; border-color:var(--active); box-shadow:var(--ring); }
   .modal-foot { padding:14px 20px; border-top:1px solid var(--border); display:flex; gap:10px; justify-content:flex-end; }
   .btn-sm { font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; padding:9px 16px; border-radius:9px; border:1px solid var(--border-2); background:var(--surface-1); color:var(--fg); transition:background .2s; }
   .btn-sm:hover { background:var(--surface-3); } .btn-sm.primary { background:linear-gradient(180deg,var(--run),var(--run-2)); color:#052e13; border:0; }
@@ -174,10 +163,6 @@
       <div><h1>Northwind Robotics</h1><p>Careers</p></div>
     </div>
     <div class="spacer"></div>
-    <div class="mode-toggle" role="group" aria-label="Execution mode">
-      <button data-mode="demo" aria-pressed="true"><span class="dot"></span>Demo</button>
-      <button data-mode="live" aria-pressed="false"><span class="dot"></span>Live</button>
-    </div>
     <button class="icon-btn" id="cfgBtn" aria-label="Settings" title="Settings">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
@@ -208,12 +193,6 @@
   <section class="card apply" aria-labelledby="apply-h">
     <div class="card-h"><h3 id="apply-h">Apply for this role</h3><p>Upload your résumé — you'll get an instant yes/no.</p></div>
     <div class="card-b">
-      <div class="row2">
-        <div class="field"><label for="cName">Full name <span class="req">*</span></label><input id="cName" placeholder="Jane Doe" autocomplete="name" /></div>
-        <div class="field"><label for="cEmail">Email <span class="req">*</span></label><input id="cEmail" type="email" placeholder="jane@example.com" autocomplete="email" /></div>
-      </div>
-      <div class="field"><label for="cRole">Role</label><input id="cRole" value="Senior Backend Engineer" autocomplete="off" /></div>
-
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload résumé PDF">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 14.9A4 4 0 0 0 8 19h9a4 4 0 0 0 .9-7.9 5.5 5.5 0 0 0-10.7-1.4A4 4 0 0 0 4 14.9z"/><path d="M12 12v5M9.5 14 12 11.5 14.5 14"/>
@@ -222,15 +201,6 @@
         <div class="d-sub">or click to browse · PDF</div>
       </div>
       <input type="file" id="file" accept="application/pdf,.pdf" hidden />
-
-      <div class="field" id="scenarioWrap">
-        <label for="scenario">Demo scenario <span style="color:var(--fg-faint);font-weight:400">— controls the simulated outcome</span></label>
-        <select id="scenario">
-          <option value="auto">Auto (random)</option>
-          <option value="strong" selected>Strong candidate → yes</option>
-          <option value="weak">Weak candidate → no</option>
-        </select>
-      </div>
 
       <button class="btn" id="submitBtn" disabled>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
@@ -246,8 +216,7 @@
   </section>
 
   <div class="foot">
-    Demo front-end for the <code>resume-screener</code> pipeline · instant yes/no from Step Functions ·
-    <span id="modeFoot">Demo mode — no AWS calls</span>
+    Powered by <code>AWS Step Functions</code> · Textract + OpenAI scoring · instant yes/no
   </div>
 </div>
 
@@ -256,16 +225,14 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-h">
     <div class="modal-h">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--active)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
-      <h3 id="cfg-h">Live mode — API endpoint</h3>
+      <h3 id="cfg-h">API endpoint</h3>
       <button class="icon-btn" id="cfgClose" aria-label="Close"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="modal-b">
-      <p class="hint">In <strong>Live</strong> mode the page POSTs your résumé to
-        <code>POST /screen</code>, which stores it in S3 and runs the Express Step Functions
-        workflow synchronously — returning the yes/no in one call. See
-        <code>README → Connect a frontend</code>. Saved in your browser only.</p>
+      <p class="hint">Paste your API Gateway <strong>Invoke URL</strong> — the page POSTs the résumé to
+        <code>POST /screen</code>, which runs the Express Step Functions workflow and returns the yes/no instantly. Saved in your browser only.</p>
       <div class="field"><label for="apiBase">API base URL</label><input id="apiBase" placeholder="https://abc123.execute-api.us-east-1.amazonaws.com" autocomplete="off" /></div>
-      <div class="field"><label for="apiKey">API key (optional, sent as <code>x-api-key</code>)</label><input id="apiKey" placeholder="leave blank if not using API keys" autocomplete="off" /></div>
+      <div class="field"><label for="apiKey">API key (optional)</label><input id="apiKey" placeholder="leave blank if not using API keys" autocomplete="off" /></div>
     </div>
     <div class="modal-foot">
       <button class="btn-sm" id="cfgCancel">Cancel</button>
@@ -277,18 +244,10 @@
 <div class="toasts" id="toasts"></div>
 
 <script>
-/* ============================================================================
- * Northwind Robotics careers — demo front-end for the resume-screener pipeline.
- * Single-file, vanilla JS. Two modes:
- *   • Demo — simulates the screen in the browser and shows a YES/NO verdict.
- *   • Live — POSTs the résumé to /screen, which runs the Express Step Functions
- *            workflow synchronously and returns { decision, total_score, ... }.
- * ==========================================================================*/
 "use strict";
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 
@@ -301,37 +260,7 @@ const icon = {
 };
 const svg = (p, w = 16) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 
-const ACCEPT_THRESHOLD = 60; // mirrors aggregate_scores
-const state = { mode: "demo", file: null, busy: false, cfg: loadCfg() };
-
-/* ===================== scoring (demo simulation) ===================== */
-const REASONS = {
-  skills: { hi:["Strong Python, AWS and distributed-systems background.","Deep serverless experience; matches the stack well."],
-            mid:["Solid backend skills but limited cloud-native depth.","Good fundamentals; some gaps around the required stack."],
-            lo:["Skill set is largely unrelated to the role.","Missing most of the core required technologies."] },
-  exp:    { hi:["8+ years, consistently in relevant senior roles.","Long track record owning production systems."],
-            mid:["~4 years; relevant but light on senior scope.","Reasonable experience, a couple of short stints."],
-            lo:["Under 2 years of loosely relevant experience.","Mostly internships; not enough depth yet."] },
-  flags:  { hi:["Stable history, no red flags detected.","Clear progression, consistent dates."],
-            mid:["Minor concern: two short stints in a row.","One unexplained gap, otherwise clean."],
-            lo:["Frequent job-hopping and vague descriptions.","Several inconsistencies in the timeline."] },
-};
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
-const band = (s, m) => (s >= 72 ? pick(m.hi) : s >= 50 ? pick(m.mid) : pick(m.lo));
-const rand = (a, b) => Math.round(a + Math.random() * (b - a));
-
-function makeScores(scenario) {
-  const R = { strong:{skills:[78,95],exp:[74,92],flags:[80,96]},
-              weak:  {skills:[20,46],exp:[18,44],flags:[25,52]},
-              auto:  {skills:[30,95],exp:[28,92],flags:[30,96]} }[scenario]
-            || { skills:[30,95], exp:[28,92], flags:[30,96] };
-  const mk = (k) => { const sc = rand(...R[k]); return { score: sc, reason: band(sc, REASONS[k]) }; };
-  return { skills: mk("skills"), exp: mk("exp"), flags: mk("flags") };
-}
-function aggregate(s) {
-  const total = Math.round(s.skills.score*0.40 + s.exp.score*0.35 + s.flags.score*0.25);
-  return { total, decision: total >= ACCEPT_THRESHOLD ? "accept" : "reject" };
-}
+const state = { file: null, busy: false, cfg: loadCfg() };
 
 /* ===================== status + verdict ===================== */
 function setStatus(txt, spinning = false) {
@@ -344,7 +273,7 @@ const SCORE_META = [
   ["Skills match", "skills", "40%"], ["Relevant experience", "exp", "35%"], ["Red flags (clean)", "flags", "25%"],
 ];
 
-function renderVerdict(candidate, scores, total, decision) {
+function renderVerdict(scores, total, decision) {
   const yes = decision === "accept";
   const rows = SCORE_META.map(([name, k, w]) => {
     const s = scores[k];
@@ -363,8 +292,8 @@ function renderVerdict(candidate, scores, total, decision) {
          <div>
            <div class="verdict-yn">${yes ? "Yes" : "No"}</div>
            <div class="verdict-sub">${yes
-             ? `<b>${esc(candidate.name || "Candidate")}</b> passes the first-pass screen — moving forward.`
-             : `<b>${esc(candidate.name || "Candidate")}</b> isn't a match for this role right now.`}</div>
+             ? "This résumé passes the first-pass screen — moving forward."
+             : "This résumé isn't a match for this role right now."}</div>
          </div>
          <div class="verdict-score"><div class="n">${total}</div><div class="l">weighted / 100</div></div>
        </div>
@@ -377,21 +306,8 @@ function renderVerdict(candidate, scores, total, decision) {
   requestAnimationFrame(() => { v.classList.add("show"); $$(".bar > i", v).forEach((i) => i.style.width = i.dataset.w + "%"); });
 }
 
-/* ===================== DEMO flow ===================== */
-async function runDemo(candidate) {
-  $("#outcome").classList.add("show"); $("#verdictHost").innerHTML = "";
-  setStatus("Screening — Textract → 3 parallel scores → aggregate…", true);
-  await sleep(reduced ? 0 : 1300);
-  const scores = makeScores($("#scenario").value);
-  const { total, decision } = aggregate(scores);
-  setStatus(`Step Functions returned <b>${decision === "accept" ? "YES" : "NO"}</b> &nbsp;·&nbsp; weighted <b>${total}/100</b>.`, false);
-  renderVerdict(candidate, scores, total, decision);
-  toast(decision === "accept" ? "success" : "warn", `Decision: ${decision === "accept" ? "yes" : "no"}.`);
-  state.busy = false; setSubmit();
-}
-
 /* ===================== LIVE flow (POST /screen) ===================== */
-async function runLive(candidate) {
+async function runLive() {
   const base = (state.cfg.apiBase || "").replace(/\/$/, "");
   if (!base) { toast("error", "Set your API base URL in Settings first."); openCfg(); state.busy = false; setSubmit(); return; }
   const headers = { "Content-Type": "application/json" };
@@ -402,29 +318,30 @@ async function runLive(candidate) {
     setStatus("Uploading résumé and running the workflow…", true);
     const pdfBase64 = await fileToBase64(state.file);
     const r = await fetch(`${base}/screen`, { method: "POST", headers,
-      body: JSON.stringify({ filename: state.file.name, pdfBase64, candidate }) });
+      body: JSON.stringify({ filename: state.file.name, pdfBase64, candidate: { role: "Senior Backend Engineer" } }) });
     if (!r.ok) throw new Error(`${r.status} ${r.statusText} — ${await r.text().catch(() => "")}`);
     const out = await r.json();
     if (out.error) throw new Error(out.error);
 
     const scores = {
-      skills: { score: out.skills_score, reason: out.skills_reason || "" },
-      exp:    { score: out.experience_score, reason: out.experience_reason || "" },
-      flags:  { score: out.red_flags_score, reason: out.red_flags_reason || "" },
+      skills: { score: out.skills_score,     reason: out.skills_reason     || "" },
+      exp:    { score: out.experience_score,  reason: out.experience_reason || "" },
+      flags:  { score: out.red_flags_score,   reason: out.red_flags_reason  || "" },
     };
     setStatus(`Step Functions returned <b>${out.decision === "accept" ? "YES" : "NO"}</b> &nbsp;·&nbsp; weighted <b>${out.total_score}/100</b>.`, false);
-    renderVerdict(candidate, scores, out.total_score, out.decision);
+    renderVerdict(scores, out.total_score, out.decision);
     toast(out.decision === "accept" ? "success" : "warn", `Decision: ${out.decision === "accept" ? "yes" : "no"}.`);
   } catch (e) {
     setStatus(`Error: ${esc(e.message)}`, false);
-    toast("error", "Live call failed: " + e.message);
+    toast("error", "Call failed: " + e.message);
   }
   state.busy = false; setSubmit();
 }
+
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     const fr = new FileReader();
-    fr.onload = () => resolve(String(fr.result).split(",")[1]); // strip "data:...;base64,"
+    fr.onload = () => resolve(String(fr.result).split(",")[1]);
     fr.onerror = reject; fr.readAsDataURL(file);
   });
 }
@@ -432,12 +349,8 @@ function fileToBase64(file) {
 /* ===================== submit / file ===================== */
 function submit() {
   if (state.busy || !state.file) return;
-  const name = $("#cName").value.trim(), email = $("#cEmail").value.trim();
-  if (!name) { toast("error", "Please enter your name."); $("#cName").focus(); return; }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast("error", "Please enter a valid email."); $("#cEmail").focus(); return; }
-  const candidate = { name, email, role: $("#cRole").value.trim() };
   state.busy = true; setSubmit();
-  (state.mode === "demo" ? runDemo : runLive)(candidate);
+  runLive();
   $("#outcome").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
 }
 function setFile(f) {
@@ -446,19 +359,14 @@ function setFile(f) {
   state.file = f;
   const d = $("#drop"); d.classList.add("has-file");
   d.innerHTML = svg(icon.doc, 30) + `<div class="d-title">Résumé attached</div><div class="fname">${esc(f.name)}</div><div class="d-sub" style="margin-top:4px">click to replace</div>`;
-  if (!$("#cName").value) $("#cName").value = guessName(f.name);
   setSubmit();
-}
-function guessName(fn) {
-  return fn.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").trim()
-    .split(" ").slice(0, 3).map((w) => w ? w[0].toUpperCase() + w.slice(1) : "").join(" ");
 }
 function setSubmit() {
   const b = $("#submitBtn"); b.disabled = state.busy || !state.file;
   $("span", b).textContent = state.busy ? "Screening…" : "Submit application";
 }
 
-/* ===================== toasts / config / mode ===================== */
+/* ===================== toasts / config ===================== */
 function toast(kind, msg) {
   const t = document.createElement("div"); t.className = "toast"; t.dataset.k = kind;
   const ic = kind === "success" ? icon.check : kind === "error" ? icon.x : icon.flag;
@@ -474,13 +382,6 @@ function saveCfg() {
 }
 function openCfg() { $("#apiBase").value = state.cfg.apiBase || ""; $("#apiKey").value = state.cfg.apiKey || ""; $("#scrim").classList.add("show"); }
 function closeCfg() { $("#scrim").classList.remove("show"); }
-function setMode(m) {
-  state.mode = m;
-  $$(".mode-toggle button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m));
-  $("#scenarioWrap").style.display = m === "demo" ? "" : "none";
-  $("#modeFoot").textContent = m === "demo" ? "Demo mode — no AWS calls" : "Live mode — calling API Gateway";
-  if (m === "live" && !state.cfg.apiBase) openCfg();
-}
 
 /* ===================== init ===================== */
 function init() {
@@ -493,7 +394,6 @@ function init() {
   drop.addEventListener("drop", (e) => setFile(e.dataTransfer.files[0]));
 
   $("#submitBtn").addEventListener("click", submit);
-  $$(".mode-toggle button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
   $("#cfgBtn").addEventListener("click", openCfg);
   $("#cfgClose").addEventListener("click", closeCfg);
   $("#cfgCancel").addEventListener("click", closeCfg);
@@ -501,7 +401,8 @@ function init() {
   $("#scrim").addEventListener("click", (e) => { if (e.target === $("#scrim")) closeCfg(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCfg(); });
 
-  setMode("demo"); setSubmit();
+  if (!state.cfg.apiBase) openCfg();
+  setSubmit();
 }
 document.addEventListener("DOMContentLoaded", init);
 </script>
